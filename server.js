@@ -162,7 +162,7 @@ function cleanProfile(p) {
     avatar: String(p.avatar || '🙂').slice(0, 8),
     identity: IDENTITIES.includes(p.identity) ? p.identity : 'anonymous',
     want: WANTS.includes(p.want) ? p.want : 'any',
-    mood: MOODS.includes(p.mood) ? p.mood : 'adda',
+    mood: MOODS.includes(p.mood) ? p.mood : '',
     scope: SCOPES.includes(p.scope) ? p.scope : 'world',
     country: COUNTRIES.includes(p.country) ? p.country : 'BD',
     interests: Array.isArray(p.interests) ? p.interests.slice(0, 6).map(x => String(x).slice(0, 20)) : []
@@ -200,7 +200,7 @@ function compatible(a, b, relaxMood) {
   if (b.profile.scope === 'bd' && a.profile.country !== 'BD') return false;
   if (a.profile.want !== 'any' && b.profile.identity !== a.profile.want) return false;
   if (b.profile.want !== 'any' && a.profile.identity !== b.profile.want) return false;
-  if (!relaxMood && a.profile.mood !== b.profile.mood) return false;
+  if (!relaxMood && a.profile.mood && b.profile.mood && a.profile.mood !== b.profile.mood) return false;
   return true;
 }
 function tryMatch() {

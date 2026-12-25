@@ -230,18 +230,6 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px}
     </div>
   </div>
 
-  <div class="card">
-    <h1>অচেনা একজনের সঙ্গে আড্ডা দাও 💬</h1>
-    <p class="sub">নাম, ছবি, account—কিছুই লাগবে না। এক click-এ random একজনের সঙ্গে text chat.</p>
-    <p class="sub rottext" id="rotText" style="font-weight:700;color:var(--brand)">💬 হ্যালো! কেমন আছো?</p>
-  </div>
-
-  <p class="sub" style="text-align:center;margin:4px 0">🔞 18+ only · ভদ্রভাবে আড্ডা দাও · নিজের number/ঠিকানা কাউকে দিও না</p>
-
-  <div class="card" id="friendCard">
-    <label class="lab" style="margin-top:0">👥 তোমার বন্ধুরা</label>
-    <div id="friendList"><p class="sub">এখনো কোনো বন্ধু নেই। Chat-এ ১০টা message হলে Friend Request পাঠাতে পারবে।</p></div>
-  </div>
 
   <div class="card">
     <label class="lab" style="margin-top:0">কার সঙ্গে কথা বলবে?</label>
@@ -259,7 +247,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px}
       <button class="chip" data-v="female">♀️ Female</button>
       <button class="chip" data-v="anonymous">🎭 Anonymous</button>
     </div>
-    <label class="lab">তোমার mood এখন?</label>
+    <label class="lab">তোমার mood এখন? <small style="color:var(--muted)">(চাইলে বেছে নাও, না বাছলেও chat হবে)</small></label>
     <div class="chips" id="moodChips"></div>
     <label class="lab">কোথাকার মানুষের সঙ্গে?</label>
     <div class="seg" id="scopeSeg">
@@ -327,6 +315,18 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px}
     </div>
     <p class="sub" id="clockDate" style="margin:6px 0 0"></p>
   </div>
+  <div class="card">
+    <h1>অচেনা একজনের সঙ্গে আড্ডা দাও 💬</h1>
+    <p class="sub">নাম, ছবি, account—কিছুই লাগবে না। এক click-এ random একজনের সঙ্গে text chat.</p>
+    <p class="sub rottext" id="rotText" style="font-weight:700;color:var(--brand)">💬 হ্যালো! কেমন আছো?</p>
+  </div>
+
+  <p class="sub" style="text-align:center;margin:4px 0">🔞 18+ only · ভদ্রভাবে আড্ডা দাও · নিজের number/ঠিকানা কাউকে দিও না</p>
+
+  <div class="card" id="friendCard">
+    <label class="lab" style="margin-top:0">👥 তোমার বন্ধুরা</label>
+    <div id="friendList"><p class="sub">এখনো কোনো বন্ধু নেই। Chat-এ ১০টা message হলে Friend Request পাঠাতে পারবে।</p></div>
+  </div>
   <footer>Two Strangers Match · Private · Text first · 18+</footer>
 </div>
 
@@ -334,7 +334,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px}
   <div class="card searching">
     <div class="ring"></div>
     <h1 style="font-size:22px">তোমার জন্য একজন খুঁজছি…</h1>
-    <p class="sub" id="searchNote">একই mood-এর মানুষ আগে খুঁজছি।</p>
+    <p class="sub" id="searchNote">তোমার জন্য একজন খুঁজছি…</p>
     <button class="smallbtn ghost" id="cancelSearch">বাতিল করো</button>
   </div>
 </div>
@@ -392,7 +392,7 @@ const COUNTRIES = [
  ['EG','🇪🇬 মিশর','Africa/Cairo']];
 const countryOf = code => COUNTRIES.find(c => c[0] === code) || COUNTRIES[0];
 const MOODS = [['adda','☕ আড্ডা চাই'],['sad','😔 মন খারাপ, আড্ডা চাই'],['happy','😄 খুব খুশি'],['bored','🥱 বোর লাগছে'],['romantic','💗 Romantic mood'],['study','📚 পড়াশোনা/কাজ']];
-const moodLabel = v => (MOODS.find(m => m[0] === v) || MOODS[0])[1];
+const moodLabel = v => { const m = MOODS.find(x => x[0] === v); return m ? m[1] : '💬 আড্ডা'; };
 const THEMES = [['romantic','💗 Romantic'],['bd','🇧🇩 সবুজ'],['night','🌙 রাত'],['calm','🌿 শান্ত'],['sunset','🌅 Sunset'],['ocean','🌊 Ocean'],['dreamy','🍇 Dreamy'],['cozy','☕ Cozy']];
 const AVATARS = ['🙂','😎','🥰','🦋','🌙','⭐','🐱','🌹','🔥','🎧','📚','⚽','🎲'];
 const INTERESTS = ['🎵 গান','🎬 সিনেমা','⚽ খেলা','🍔 খাবার','✈️ ভ্রমণ','📚 বই','🎮 গেম','💻 টেক','🌿 প্রকৃতি','😂 মজা'];
@@ -418,7 +418,7 @@ const state = {
   perm: { photo: false, voice: false }, translate: false, inChat: false,
   myMsgEls: {}, iceIdx: Math.floor(Math.random() * ICEBREAKERS.length)
 };
-state.profile = Object.assign({ nickname:'', avatar:'🙂', identity:'anonymous', want:'any', mood:'adda', scope:'bd', country:'BD', interests:[] }, state.profile);
+state.profile = Object.assign({ nickname:'', avatar:'🙂', identity:'anonymous', want:'any', mood:'', scope:'bd', country:'BD', interests:[] }, state.profile);
 
 let ws = null, wsReady = false, reconnectTimer = null;
 function connect() {
@@ -487,7 +487,7 @@ function initHome() {
 
   segInit('identitySeg','identity'); segInit('wantSeg','want'); segInit('scopeSeg','scope');
   chipsInit('moodChips', MOODS, v => state.profile.mood === v, (v) => {
-    state.profile.mood = v; saveProfile(); initHome();
+    state.profile.mood = state.profile.mood === v ? '' : v; saveProfile(); initHome();
   });
   chipsInit('interestChips', INTERESTS.map(x => [x,x]), v => state.profile.interests.includes(v), (v,b) => {
     const i = state.profile.interests.indexOf(v);
@@ -896,7 +896,7 @@ function handle(m) {
       break;
     case 'online': $('onlineCount').textContent = m.count; $('chatOnlineCount').textContent = m.count; $('homeOnline2').textContent = m.count; break;
     case 'friends': renderFriends(m.friends); break;
-    case 'searching': $('searchNote').textContent = 'একই mood-এর মানুষ আগে খুঁজছি। Online: ' + m.online + ' জন।'; break;
+    case 'searching': $('searchNote').textContent = 'তোমার জন্য একজন খুঁজছি… Online: ' + m.online + ' জন।'; break;
     case 'matched': startChat(m.partner, m.friends, m.friendMsgs, m.level); break;
     case 'msg': {
       state.total = m.total != null ? m.total : state.total + 1;
