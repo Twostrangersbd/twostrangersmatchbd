@@ -239,6 +239,21 @@ select,input[type=text]{border-radius:15px;padding:13px}
 #searchView{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));z-index:70;animation:searchDrop .45s cubic-bezier(.2,.9,.3,1.25)}
 #searchView .card{margin:0;box-shadow:0 24px 60px rgba(0,0,0,.28)}
 @keyframes searchDrop{from{opacity:0;transform:translate(-50%,-46px) scale(.94)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+
+/* extra polish */
+.card{animation:cardIn .5s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{background:linear-gradient(120deg,var(--brand),var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigbtn{position:relative;overflow:hidden}
+.bigbtn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-80%}85%,100%{left:130%}}
+.chip:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(0,0,0,.10)}
+.livebar{background-size:180% 180%;animation:liveGrad 7s ease infinite}
+@keyframes liveGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.mapbox{box-shadow:0 14px 34px rgba(0,0,0,.10)}
+.searching .ring{box-shadow:0 0 0 10px rgba(216,27,96,.08),0 0 34px rgba(216,27,96,.25)}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-thumb{background:linear-gradient(var(--brand),var(--accent));border-radius:99px}::-webkit-scrollbar-track{background:transparent}
+::selection{background:var(--accent);color:#fff}
 </style>
 </head>
 <body>
@@ -306,6 +321,7 @@ select,input[type=text]{border-radius:15px;padding:13px}
     <label class="lab">আগ্রহ (চাইলে বেছে নাও)</label>
     <div class="chips" id="interestChips"></div>
     <label class="age"><input type="checkbox" id="age18"><span>আমার বয়স ১৮ বা তার বেশি, আর উপরের নিয়মগুলো মেনে চলব।</span></label>
+    <p class="sub" id="prefSummary" style="text-align:center;font-weight:700;color:var(--brand);margin:12px 0 0"></p>
     <button class="bigbtn" id="startBtn">💬 Start Chatting</button>
   </div>
   <div id="searchView" class="hidden">
@@ -491,7 +507,14 @@ function modal(html) { $('modalRoot').innerHTML = '<div class="modal"><div class
 function closeModal() { $('modalRoot').innerHTML = ''; }
 $('modalRoot').addEventListener('click', e => { if (e.target.classList.contains('modal')) closeModal(); });
 
-function saveProfile() { localStorage.setItem('tsm_profile', JSON.stringify(state.profile)); }
+function saveProfile() { localStorage.setItem('tsm_profile', JSON.stringify(state.profile)); updateSummary(); }
+function updateSummary() {
+  const el = $('prefSummary'); if (!el) return;
+  const idn = { male:'👦 ছেলে', female:'👧 মেয়ে', anonymous:'🎭 Anonymous' }[state.profile.identity] || '';
+  const want = { any:'যেকেউ', male:'ছেলে', female:'মেয়ে', anonymous:'Anonymous' }[state.profile.want] || '';
+  const scope = state.profile.scope === 'world' ? '🌍 সারা পৃথিবী' : '🇧🇩 শুধু বাংলাদেশ';
+  el.textContent = 'তোমার পছন্দ: ' + idn + ' · চাও ' + want + ' · ' + scope + (state.profile.mood ? ' · ' + moodLabel(state.profile.mood) : '');
+}
 function levelBadge(l) { return ['','🌱 নতুন বন্ধু','🌿 ভালো বন্ধু','🌸 কাছের বন্ধু','⭐ সেরা বন্ধু','👑 আত্মার বন্ধু'][l] || '🌱 নতুন বন্ধু'; }
 function timeIn(tz, withSec) {
   try { return new Intl.DateTimeFormat('bn-BD', { hour:'numeric', minute:'2-digit', ...(withSec?{second:'2-digit'}:{}), timeZone: tz }).format(new Date()); }
@@ -1124,6 +1147,7 @@ document.addEventListener('click', e => {
   spawn(); setInterval(spawn, 2400);
 })();
 initHome();
+updateSummary();
 updateLooking();
 connect();
 </script>
