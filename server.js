@@ -150,7 +150,12 @@ let queue = [];               // users waiting for a match
 const sessions = new Map();   // sessionId -> session
 
 function send(user, obj) { if (user && user.ws.readyState === 1) user.ws.send(JSON.stringify(obj)); }
-function broadcastOnline() { for (const u of users.values()) send(u, { type: 'online', count: users.size }); }
+function onlineBreakdown() {
+  const b = { male: 0, female: 0, anonymous: 0 };
+  for (const u of users.values()) { const id = u.profile && u.profile.identity; if (id === 'male') b.male++; else if (id === 'female') b.female++; else b.anonymous++; }
+  return b;
+}
+function broadcastOnline() { const breakdown = onlineBreakdown(); for (const u of users.values()) send(u, { type: 'online', count: users.size, breakdown }); }
 function kickToken(token, why) {
   const u = byToken.get(token);
   if (u) { send(u, { type: 'kicked', why }); try { u.ws.close(); } catch (e) {} }
