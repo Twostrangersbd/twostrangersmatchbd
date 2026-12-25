@@ -234,6 +234,46 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px}
     <h1>অচেনা একজনের সঙ্গে আড্ডা দাও 💬</h1>
     <p class="sub">নাম, ছবি, account—কিছুই লাগবে না। এক click-এ random একজনের সঙ্গে text chat.</p>
     <p class="sub rottext" id="rotText" style="font-weight:700;color:var(--brand)">💬 হ্যালো! কেমন আছো?</p>
+  </div>
+
+  <p class="sub" style="text-align:center;margin:4px 0">🔞 18+ only · ভদ্রভাবে আড্ডা দাও · নিজের number/ঠিকানা কাউকে দিও না</p>
+
+  <div class="card" id="friendCard">
+    <label class="lab" style="margin-top:0">👥 তোমার বন্ধুরা</label>
+    <div id="friendList"><p class="sub">এখনো কোনো বন্ধু নেই। Chat-এ ১০টা message হলে Friend Request পাঠাতে পারবে।</p></div>
+  </div>
+
+  <div class="card">
+    <label class="lab" style="margin-top:0">কার সঙ্গে কথা বলবে?</label>
+    <p class="sub" style="margin:0 0 6px">🎭 নাম-ছবি কিছুই দেখা যাবে না, দুজনেই অচেনা।</p>
+    <label class="lab">তুমি</label>
+    <div class="seg" id="identitySeg">
+      <button class="chip" data-v="male">♂️ Male</button>
+      <button class="chip" data-v="female">♀️ Female</button>
+      <button class="chip on" data-v="anonymous">🎭 Anonymous</button>
+    </div>
+    <label class="lab">কার সঙ্গে কথা বলতে চাও?</label>
+    <div class="seg" id="wantSeg">
+      <button class="chip on" data-v="any">যেকেউ</button>
+      <button class="chip" data-v="male">♂️ Male</button>
+      <button class="chip" data-v="female">♀️ Female</button>
+      <button class="chip" data-v="anonymous">🎭 Anonymous</button>
+    </div>
+    <label class="lab">তোমার mood এখন?</label>
+    <div class="chips" id="moodChips"></div>
+    <label class="lab">কোথাকার মানুষের সঙ্গে?</label>
+    <div class="seg" id="scopeSeg">
+      <button class="chip on" data-v="bd">🇧🇩 শুধু বাংলাদেশ</button>
+      <button class="chip" data-v="world">🌍 সারা পৃথিবী</button>
+    </div>
+    <label class="lab">তুমি কোন দেশে আছো?</label>
+    <select id="myCountry"></select>
+    <label class="lab">আগ্রহ (চাইলে বেছে নাও)</label>
+    <div class="chips" id="interestChips"></div>
+    <label class="age"><input type="checkbox" id="age18"><span>আমার বয়স ১৮ বা তার বেশি, আর উপরের নিয়মগুলো মেনে চলব।</span></label>
+    <button class="bigbtn" id="startBtn">💬 Start Chatting</button>
+  </div>
+  <div class="card">
     <div class="mapbox">
       <svg viewBox="0 0 520 240" aria-hidden="true">
         <defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="var(--dot)"/></pattern></defs>
@@ -286,44 +326,6 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px}
       <div class="clock" id="clockNow">--:--</div>
     </div>
     <p class="sub" id="clockDate" style="margin:6px 0 0"></p>
-  </div>
-
-  <p class="sub" style="text-align:center;margin:4px 0">🔞 18+ only · ভদ্রভাবে আড্ডা দাও · নিজের number/ঠিকানা কাউকে দিও না</p>
-
-  <div class="card" id="friendCard">
-    <label class="lab" style="margin-top:0">👥 তোমার বন্ধুরা</label>
-    <div id="friendList"><p class="sub">এখনো কোনো বন্ধু নেই। Chat-এ ১০টা message হলে Friend Request পাঠাতে পারবে।</p></div>
-  </div>
-
-  <div class="card">
-    <label class="lab" style="margin-top:0">কার সঙ্গে কথা বলবে?</label>
-    <p class="sub" style="margin:0 0 6px">🎭 নাম-ছবি কিছুই দেখা যাবে না, দুজনেই অচেনা।</p>
-    <label class="lab">তুমি</label>
-    <div class="seg" id="identitySeg">
-      <button class="chip" data-v="male">♂️ Male</button>
-      <button class="chip" data-v="female">♀️ Female</button>
-      <button class="chip on" data-v="anonymous">🎭 Anonymous</button>
-    </div>
-    <label class="lab">কার সঙ্গে কথা বলতে চাও?</label>
-    <div class="seg" id="wantSeg">
-      <button class="chip on" data-v="any">যেকেউ</button>
-      <button class="chip" data-v="male">♂️ Male</button>
-      <button class="chip" data-v="female">♀️ Female</button>
-      <button class="chip" data-v="anonymous">🎭 Anonymous</button>
-    </div>
-    <label class="lab">তোমার mood এখন?</label>
-    <div class="chips" id="moodChips"></div>
-    <label class="lab">কোথাকার মানুষের সঙ্গে?</label>
-    <div class="seg" id="scopeSeg">
-      <button class="chip on" data-v="bd">🇧🇩 শুধু বাংলাদেশ</button>
-      <button class="chip" data-v="world">🌍 সারা পৃথিবী</button>
-    </div>
-    <label class="lab">তুমি কোন দেশে আছো?</label>
-    <select id="myCountry"></select>
-    <label class="lab">আগ্রহ (চাইলে বেছে নাও)</label>
-    <div class="chips" id="interestChips"></div>
-    <label class="age"><input type="checkbox" id="age18"><span>আমার বয়স ১৮ বা তার বেশি, আর উপরের নিয়মগুলো মেনে চলব।</span></label>
-    <button class="bigbtn" id="startBtn">💬 Start Chatting</button>
   </div>
   <footer>Two Strangers Match · Private · Text first · 18+</footer>
 </div>
