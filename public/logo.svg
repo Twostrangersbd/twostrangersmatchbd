@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+<circle cx="58" cy="60" r="46" fill="#046a38"/>
+<circle cx="104" cy="60" r="46" fill="#e63950"/>
+<!-- white chat dots in red circle -->
+<circle cx="92" cy="60" r="6" fill="#ffffff"/>
+<circle cx="108" cy="60" r="6" fill="#ffffff"/>
+<circle cx="124" cy="60" r="6" fill="#ffffff"/>
+<!-- small white heart in green circle -->
+<path d="M46 74 c-11-9-16-14-16-20 C30 49 34 45 39 45 c3 0 5.6 1.7 7 4.2 C47.4 46.7 50 45 53 45 c5 0 9 4 9 9 0 6-5 11-16 20z" fill="#ffffff"/>
+</svg>
