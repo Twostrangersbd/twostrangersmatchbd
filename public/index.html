@@ -261,6 +261,14 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px}
     <label class="age"><input type="checkbox" id="age18"><span>আমার বয়স ১৮ বা তার বেশি, আর উপরের নিয়মগুলো মেনে চলব।</span></label>
     <button class="bigbtn" id="startBtn">💬 Start Chatting</button>
   </div>
+  <div id="searchView" class="hidden">
+  <div class="card searching">
+    <div class="ring"></div>
+    <h1 style="font-size:22px">তোমার জন্য একজন খুঁজছি…</h1>
+    <p class="sub" id="searchNote">তোমার জন্য একজন খুঁজছি…</p>
+    <button class="smallbtn ghost" id="cancelSearch">বাতিল করো</button>
+  </div>
+</div>
   <div class="card">
     <div class="mapbox">
       <svg viewBox="0 0 520 240" aria-hidden="true">
@@ -328,15 +336,6 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px}
     <div id="friendList"><p class="sub">এখনো কোনো বন্ধু নেই। Chat-এ ১০টা message হলে Friend Request পাঠাতে পারবে।</p></div>
   </div>
   <footer>Two Strangers Match · Private · Text first · 18+</footer>
-</div>
-
-<div id="searchView" class="wrap hidden">
-  <div class="card searching">
-    <div class="ring"></div>
-    <h1 style="font-size:22px">তোমার জন্য একজন খুঁজছি…</h1>
-    <p class="sub" id="searchNote">তোমার জন্য একজন খুঁজছি…</p>
-    <button class="smallbtn ghost" id="cancelSearch">বাতিল করো</button>
-  </div>
 </div>
 
 <div id="chatView" class="hidden">
@@ -544,8 +543,9 @@ function cycleBubbles() {
 setInterval(cycleBubbles, 3600);
 
 function show(view) {
-  $('homeView').classList.toggle('hidden', view !== 'home');
+  $('homeView').classList.toggle('hidden', view === 'chat');
   $('searchView').classList.toggle('hidden', view !== 'search');
+  if (view === 'search') $('searchView').scrollIntoView({ behavior:'smooth', block:'center' });
   $('chatView').classList.toggle('hidden', view !== 'chat');
   state.inChat = view === 'chat';
   if (view === 'home') send({ type:'friends_refresh' });
