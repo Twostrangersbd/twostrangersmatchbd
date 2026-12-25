@@ -221,6 +221,24 @@ select,input[type=text]{border-radius:15px;padding:13px}
 .ring{width:74px;height:74px;border-radius:50%;border:7px solid var(--line);border-top-color:var(--accent);margin:0 auto 14px;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:480px){.livebar .livebreak{display:none}.logo{font-size:20px}.card{padding:16px;border-radius:20px}}
+
+/* PC format: wide two-column; mobile format: single column */
+@media(min-width:900px){
+  .wrap{max-width:1120px;padding:16px 24px 90px}
+  #homeView{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;align-items:start}
+  #homeView>header.top,#homeView>.livebar,#homeView>#themePanel,#homeView>#settingsPanel,#homeView>footer,#homeView>.seofoot{grid-column:1/-1}
+  #chatView{max-width:780px}
+  .logo{font-size:27px}
+  h1{font-size:32px}
+}
+@media(max-width:899px){
+  .wrap{max-width:560px}
+}
+
+/* searching card pops up at the top with animation */
+#searchView{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));z-index:70;animation:searchDrop .45s cubic-bezier(.2,.9,.3,1.25)}
+#searchView .card{margin:0;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+@keyframes searchDrop{from{opacity:0;transform:translate(-50%,-46px) scale(.94)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 </style>
 </head>
 <body>
@@ -574,7 +592,7 @@ setInterval(cycleBubbles, 3600);
 function show(view) {
   $('homeView').classList.toggle('hidden', view === 'chat');
   $('searchView').classList.toggle('hidden', view !== 'search');
-  if (view === 'search') $('searchView').scrollIntoView({ behavior:'smooth', block:'center' });
+  if (view === 'search') window.scrollTo({ top: 0, behavior: 'smooth' });
   $('chatView').classList.toggle('hidden', view !== 'chat');
   state.inChat = view === 'chat';
   if (view === 'home') send({ type:'friends_refresh' });
