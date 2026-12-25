@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two Strangers Match — অচেনা মানুষের সঙ্গে আড্ডা</title>
+<meta name="description" content="নাম-ছবি ছাড়া অচেনা একজনের সঙ্গে text chat. 18+">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#fdf3f6;--card:#fff;--ink:#3d1530;--muted:#8a6a7d;--brand:#7a1e5c;--accent:#d81b60;--accent2:#f59e0b;--line:#f3dbe6;--bubble-me:linear-gradient(135deg,#7a1e5c,#d81b60);--bubble-them:#fff;--dot:rgba(216,27,96,.14)}
+[data-theme=bd]{--bg:#eef7f1;--card:#fff;--ink:#063d2a;--muted:#5f7d6e;--brand:#046a38;--accent:#f42a41;--accent2:#046a38;--line:#d7eade;--bubble-me:linear-gradient(135deg,#046a38,#0a8a4c);--bubble-them:#fff;--dot:rgba(4,106,56,.16)}
+[data-theme=night]{--bg:#12101f;--card:#1e1b33;--ink:#f2eefc;--muted:#a79fc4;--brand:#8b7cf6;--accent:#ff7ab6;--accent2:#ffd166;--line:#322d52;--bubble-me:linear-gradient(135deg,#6d5df0,#b45df0);--bubble-them:#2a2650;--dot:rgba(255,255,255,.12)}
+[data-theme=calm]{--bg:#eef6f3;--card:#fff;--ink:#173f35;--muted:#6b8a7f;--brand:#1e7a5a;--accent:#38b2ac;--accent2:#a7d7a0;--line:#d9ebe3;--bubble-me:linear-gradient(135deg,#1e7a5a,#38b2ac);--bubble-them:#fff;--dot:rgba(30,122,90,.13)}
+[data-theme=sunset]{--bg:#fff3ea;--card:#fffaf5;--ink:#4a2410;--muted:#9a7260;--brand:#d35400;--accent:#ff6b6b;--accent2:#ffb347;--line:#f7ddcb;--bubble-me:linear-gradient(135deg,#e8590c,#ff6b6b);--bubble-them:#fff;--dot:rgba(232,89,12,.14)}
+[data-theme=ocean]{--bg:#eaf4fb;--card:#fff;--ink:#0b2f4a;--muted:#62879e;--brand:#0369a1;--accent:#06b6d4;--accent2:#38bdf8;--line:#d3e7f4;--bubble-me:linear-gradient(135deg,#0369a1,#06b6d4);--bubble-them:#fff;--dot:rgba(3,105,161,.14)}
+[data-theme=dreamy]{--bg:#f4efff;--card:#fff;--ink:#33215e;--muted:#8577ad;--brand:#7c3aed;--accent:#ec4899;--accent2:#a78bfa;--line:#e4dbfb;--bubble-me:linear-gradient(135deg,#7c3aed,#ec4899);--bubble-them:#fff;--dot:rgba(124,58,237,.13)}
+[data-theme=cozy]{--bg:#faf3ea;--card:#fffaf2;--ink:#43302a;--muted:#97816f;--brand:#92400e;--accent:#d97706;--accent2:#b45309;--line:#efdfc9;--bubble-me:linear-gradient(135deg,#92400e,#d97706);--bubble-them:#fff;--dot:rgba(146,64,14,.13)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink);
+background-image:radial-gradient(var(--dot) 1.4px,transparent 1.5px);background-size:22px 22px;transition:background .3s}
+.wrap{max-width:560px;margin:0 auto;padding:10px 12px 90px}
+header.top{display:flex;align-items:center;gap:8px;padding:8px 2px}
+.logo{font-weight:800;font-size:19px;color:var(--brand);flex:1}
+.logo b{color:var(--accent)}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:13px;color:var(--ink);cursor:pointer}
+.online{font-size:13px;color:var(--muted)}
+.online i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+h1{font-size:27px;line-height:1.2;margin:4px 0 6px;color:var(--brand)}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 10px}
+label.lab{display:block;font-size:13px;font-weight:700;margin:14px 0 6px;color:var(--brand)}
+input[type=text],select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:13px;font-size:16px;background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
+.seg{display:flex;gap:7px}.seg .chip{flex:1;text-align:center}
+.avatars{display:flex;gap:6px;flex-wrap:wrap}
+.av{font-size:23px;width:44px;height:44px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+.av.on{border-color:var(--accent);background:var(--bg);transform:scale(1.08)}
+.rules{margin:0;padding-left:20px;font-size:14px;line-height:1.65;color:var(--ink)}
+.rules b{color:var(--accent)}
+.bigbtn{position:sticky;bottom:12px;width:100%;padding:16px;border:0;border-radius:16px;font-size:18px;font-weight:800;color:#fff;
+background:linear-gradient(135deg,var(--brand),var(--accent));cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.18);margin-top:14px}
+.bigbtn:disabled{opacity:.45}
+.age{display:flex;gap:9px;align-items:flex-start;font-size:14px;margin-top:14px}
+.age input{width:21px;height:21px;margin-top:1px}
+.mapbox{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,transparent,rgba(0,0,0,.02));border:1px solid var(--line)}
+.mapbox svg{display:block;width:100%;height:auto}
+.arc{fill:none;stroke:var(--brand);stroke-width:1.6;stroke-dasharray:5 5;opacity:.75;animation:dash 2.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.conn{position:absolute;top:10px;right:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.greet{position:absolute;left:10px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.clockrow{display:flex;gap:8px;align-items:center;margin-top:10px}
+.clockrow select{flex:1}
+.clock{font-weight:800;color:var(--brand);white-space:nowrap;font-size:15px}
+.friend{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.friend:last-child{border-bottom:0}
+.friend .fa{font-size:26px}.friend .fn{flex:1;font-size:15px}
+.friend small{color:var(--muted);display:block;font-size:12.5px}
+.smallbtn{border:0;border-radius:11px;padding:9px 13px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff;font-size:14px}
+.smallbtn:disabled{opacity:.4}
+.smallbtn.ghost{background:var(--card);color:var(--brand);border:1.5px solid var(--line)}
+.smallbtn.danger{background:#c0392b}
+.hidden{display:none!important}
+/* chat */
+#chatView{display:flex;flex-direction:column;height:100dvh;max-width:560px;margin:0 auto}
+.chead{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line)}
+.chead .pa{font-size:27px}
+.chead .pi{flex:1;min-width:0}
+.chead .pn{font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chead .ps{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 9px;cursor:pointer;font-size:14px;color:var(--ink)}
+.progress{height:6px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .4s}
+.pnote{font-size:12px;color:var(--muted);text-align:center;padding:4px;background:var(--card)}
+#msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:7px}
+.msg{max-width:80%;padding:9px 12px;border-radius:17px;font-size:15.5px;line-height:1.45;position:relative;word-wrap:break-word;cursor:pointer}
+.msg.me{align-self:flex-end;background:var(--bubble-me);color:#fff;border-bottom-right-radius:5px}
+.msg.them{align-self:flex-start;background:var(--bubble-them);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg .tr{display:block;font-size:12.5px;opacity:.75;margin-top:3px;border-top:1px dashed rgba(127,127,127,.4);padding-top:3px}
+.msg .tick{display:block;text-align:right;font-size:11px;opacity:.85}
+.msg .react{position:absolute;bottom:-11px;right:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 6px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.msg img{max-width:230px;width:100%;border-radius:12px;display:block}
+.msg img.blur{filter:blur(16px)}
+.msg .sticker{font-size:52px;line-height:1.1}
+.gifbox{font-size:44px;text-align:center;animation:bounce 1s infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.sys{align-self:center;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:12.5px;border-radius:999px;padding:5px 12px;text-align:center}
+.ice{align-self:stretch;background:var(--card);border:1.5px dashed var(--accent);border-radius:16px;padding:11px 13px;font-size:14.5px}
+.ice b{color:var(--accent)}
+.typing{font-size:12.5px;color:var(--muted);padding:2px 14px;min-height:18px}
+.dock{display:flex;gap:6px;padding:7px 8px 0}
+.dock button{flex:1;padding:10px 2px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer}
+.dock button.ready{border-color:var(--accent);color:var(--accent)}
+.dock button.nextb{background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;border:0}
+.composer{display:flex;gap:6px;padding:8px;align-items:center;background:transparent}
+.composer input{flex:1;padding:12px;border:1.5px solid var(--line);border-radius:999px;font-size:16px;background:var(--card);color:var(--ink)}
+.sendbtn{width:48px;height:48px;border-radius:50%;border:0;color:#fff;font-size:19px;background:linear-gradient(135deg,var(--brand),var(--accent));cursor:pointer}
+.quick{display:flex;gap:6px;padding:0 8px;overflow-x:auto}
+.quick button{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer}
+.panel{background:var(--card);border-top:1px solid var(--line);padding:12px}
+.panel .grid{display:flex;flex-wrap:wrap;gap:8px}
+.panel .grid button{font-size:27px;width:52px;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(20,8,18,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 8px;font-size:19px}
+.sheet p{color:var(--muted);font-size:14.5px;line-height:1.55}
+.sheet .row{display:flex;gap:9px;margin-top:14px}
+.sheet .row button{flex:1;padding:14px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#2b1224;color:#fff;padding:11px 17px;border-radius:999px;font-size:14px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.reactbar{position:fixed;z-index:55;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 9px;display:flex;gap:4px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.reactbar button{font-size:24px;border:0;background:none;cursor:pointer;padding:2px}
+.searching{text-align:center;padding:44px 16px}
+.ring{width:74px;height:74px;margin:0 auto 16px;border-radius:50%;border:6px solid var(--line);border-top-color:var(--accent);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px}
+</style>
+</head>
+<body>
+<div id="homeView" class="wrap">
+  <header class="top">
+    <div class="logo">Two Strangers <b>Match</b></div>
+    <span class="online"><i></i><span id="onlineCount">…</span> online</span>
+    <button class="pill" id="themeBtn">🎨 Theme</button>
+  </header>
+  <div id="themePanel" class="card hidden">
+    <label class="lab" style="margin-top:0">Mood theme বেছে নাও</label>
+    <div class="chips" id="themeChips"></div>
+  </div>
+
+  <div class="card">
+    <h1>অচেনা একজনের সঙ্গে আড্ডা দাও 💬</h1>
+    <p class="sub">নাম, ছবি, account—কিছুই লাগবে না। এক click-এ random একজনের সঙ্গে text chat.</p>
+    <div class="mapbox">
+      <svg viewBox="0 0 520 240" aria-hidden="true">
+        <defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="var(--dot)"/></pattern></defs>
+        <rect width="520" height="240" fill="url(#dots)"/>
+        <path class="arc" d="M330 95 Q 300 30 245 62"/>
+        <path class="arc" d="M330 95 Q 250 10 120 78"/>
+        <path class="arc" d="M330 95 Q 355 55 378 88"/>
+        <path class="arc" d="M330 95 Q 390 60 425 128"/>
+        <path class="arc" d="M330 95 Q 210 20 150 55"/>
+        <circle cx="330" cy="95" r="5" fill="var(--accent)"/>
+        <circle cx="245" cy="62" r="4" fill="var(--brand)"/>
+        <circle cx="120" cy="78" r="4" fill="var(--brand)"/>
+        <circle cx="378" cy="88" r="4" fill="var(--brand)"/>
+        <circle cx="425" cy="128" r="4" fill="var(--brand)"/>
+        <circle cx="150" cy="55" r="4" fill="var(--brand)"/>
+      </svg>
+      <div class="conn" id="connBubble">Connected<br><b>🇧🇩 বাংলাদেশ ↔ 🇬🇧 UK</b></div>
+      <div class="greet" id="greetBubble">Hi from London 👋</div>
+    </div>
+    <div class="clockrow">
+      <select id="clockCountry" aria-label="দেশ বেছে নাও"></select>
+      <div class="clock" id="clockNow">--:--</div>
+    </div>
+    <p class="sub" id="clockDate" style="margin:6px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <label class="lab" style="margin-top:0">📜 নিয়মগুলো আগে পড়ে নাও</label>
+    <ol class="rules">
+      <li>এটা <b>18+</b> দের জন্য। ভদ্রভাবে কথা বলো।</li>
+      <li>Phone number, link, email, social media ID পাঠানো যাবে না—filter আটকে দেবে।</li>
+      <li>দুজনের মোট <b>১০টা message</b> হলে <b>Friend Request</b> পাঠানো যাবে।</li>
+      <li><b>বন্ধু হলেই</b> ছবি আর voice পাঠানো যাবে—তবু প্রথমবার <b>অনুমতি</b> নিতে হবে।</li>
+      <li>ছবি <b>blur</b> হয়ে আসবে, চাপ দিলে দেখা যাবে।</li>
+      <li><b>Next</b> চাপলে আগে “Sure?” জিজ্ঞেস করবে—ভুলে চাপ পড়লেও আড্ডা যাবে না।</li>
+      <li>Message-এর ওপর চাপ দিলে Messenger-এর মতো <b>emoji reaction</b> দেওয়া যাবে।</li>
+      <li>খারাপ আচরণ করলে <b>Report / Block</b> করো। Chat শেষ হলে message মুছে যায়।</li>
+    </ol>
+  </div>
+
+  <div class="card" id="friendCard">
+    <label class="lab" style="margin-top:0">👥 তোমার বন্ধুরা</label>
+    <div id="friendList"><p class="sub">এখনো কোনো বন্ধু নেই। Chat-এ ১০টা message হলে Friend Request পাঠাতে পারবে।</p></div>
+  </div>
+
+  <div class="card">
+    <label class="lab" style="margin-top:0">তোমার nickname (আসল নাম দিও না)</label>
+    <input type="text" id="nickname" maxlength="24" placeholder="যেমন: নীল আকাশ">
+    <label class="lab">Avatar বেছে নাও</label>
+    <div class="avatars" id="avatars"></div>
+    <label class="lab">তুমি</label>
+    <div class="seg" id="identitySeg">
+      <button class="chip" data-v="male">♂️ Male</button>
+      <button class="chip" data-v="female">♀️ Female</button>
+      <button class="chip on" data-v="anonymous">🎭 Anonymous</button>
+    </div>
+    <label class="lab">কার সঙ্গে কথা বলতে চাও?</label>
+    <div class="seg" id="wantSeg">
+      <button class="chip on" data-v="any">যেকেউ</button>
+      <button class="chip" data-v="male">♂️ Male</button>
+      <button class="chip" data-v="female">♀️ Female</button>
+      <button class="chip" data-v="anonymous">🎭 Anonymous</button>
+    </div>
+    <label class="lab">তোমার mood এখন?</label>
+    <div class="chips" id="moodChips"></div>
+    <label class="lab">কোথাকার মানুষের সঙ্গে?</label>
+    <div class="seg" id="scopeSeg">
+      <button class="chip on" data-v="bd">🇧🇩 শুধু বাংলাদেশ</button>
+      <button class="chip" data-v="world">🌍 সারা পৃথিবী</button>
+    </div>
+    <label class="lab">তুমি কোন দেশে আছো?</label>
+    <select id="myCountry"></select>
+    <label class="lab">আগ্রহ (চাইলে বেছে নাও)</label>
+    <div class="chips" id="interestChips"></div>
+    <label class="age"><input type="checkbox" id="age18"><span>আমার বয়স ১৮ বা তার বেশি, আর উপরের নিয়মগুলো মেনে চলব।</span></label>
+    <button class="bigbtn" id="startBtn">💬 Start Chatting</button>
+  </div>
+  <footer>Two Strangers Match · Private · Text first · 18+</footer>
+</div>
+
+<div id="searchView" class="wrap hidden">
+  <div class="card searching">
+    <div class="ring"></div>
+    <h1 style="font-size:22px">তোমার জন্য একজন খুঁজছি…</h1>
+    <p class="sub" id="searchNote">একই mood-এর মানুষ আগে খুঁজছি।</p>
+    <button class="smallbtn ghost" id="cancelSearch">বাতিল করো</button>
+  </div>
+</div>
+
+<div id="chatView" class="hidden">
+  <div class="chead">
+    <div class="pa" id="pAvatar">🙂</div>
+    <div class="pi">
+      <div class="pn" id="pName">অচেনা</div>
+      <div class="ps" id="pSub"></div>
+    </div>
+    <button class="iconbtn" id="translateBtn" title="Bangla ↔ English translate">🌐</button>
+    <button class="iconbtn" id="reportBtn" title="Report">🚩</button>
+    <button class="iconbtn" id="blockBtn" title="Block">⛔</button>
+    <button class="iconbtn" id="endBtn">End</button>
+  </div>
+  <div class="progress"><i id="progBar"></i></div>
+  <div class="pnote" id="progNote"></div>
+  <div id="msgs"></div>
+  <div class="typing" id="typingNote"></div>
+  <div class="quick" id="quickRow"></div>
+  <div id="panel" class="panel hidden"></div>
+  <div class="dock">
+    <button id="friendBtn">🤝 Friend</button>
+    <button id="photoBtn">🖼️ ছবি</button>
+    <button id="voiceBtn">🎙️ Voice</button>
+    <button id="nextBtn" class="nextb">Next ➜</button>
+  </div>
+  <div class="composer">
+    <button class="iconbtn" id="stickerBtn">🧸</button>
+    <button class="iconbtn" id="gameBtn">🎮</button>
+    <button class="iconbtn" id="emojiBtn">😊</button>
+    <input type="text" id="msgInput" maxlength="1000" placeholder="Message লেখো…" autocomplete="off">
+    <button class="sendbtn" id="sendBtn">➤</button>
+  </div>
+  <input type="file" id="photoInput" accept="image/*" class="hidden">
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const COUNTRIES = [
+ ['BD','🇧🇩 বাংলাদেশ','Asia/Dhaka'],['IN','🇮🇳 ভারত','Asia/Kolkata'],['PK','🇵🇰 পাকিস্তান','Asia/Karachi'],
+ ['NP','🇳🇵 নেপাল','Asia/Kathmandu'],['LK','🇱🇰 শ্রীলঙ্কা','Asia/Colombo'],['AE','🇦🇪 দুবাই (আমিরাত)','Asia/Dubai'],
+ ['SA','🇸🇦 সৌদি আরব','Asia/Riyadh'],['QA','🇶🇦 কাতার','Asia/Qatar'],['KW','🇰🇼 কুয়েত','Asia/Kuwait'],
+ ['MY','🇲🇾 মালয়েশিয়া','Asia/Kuala_Lumpur'],['SG','🇸🇬 সিঙ্গাপুর','Asia/Singapore'],['GB','🇬🇧 UK (লন্ডন)','Europe/London'],
+ ['US','🇺🇸 আমেরিকা (নিউইয়র্ক)','America/New_York'],['CA','🇨🇦 কানাডা (টরন্টো)','America/Toronto'],
+ ['AU','🇦🇺 অস্ট্রেলিয়া (সিডনি)','Australia/Sydney'],['DE','🇩🇪 জার্মানি','Europe/Berlin'],['FR','🇫🇷 ফ্রান্স','Europe/Paris'],
+ ['IT','🇮🇹 ইতালি','Europe/Rome'],['ES','🇪🇸 স্পেন','Europe/Madrid'],['JP','🇯🇵 জাপান','Asia/Tokyo'],
+ ['KR','🇰🇷 দক্ষিণ কোরিয়া','Asia/Seoul'],['CN','🇨🇳 চীন','Asia/Shanghai'],['TR','🇹🇷 তুরস্ক','Europe/Istanbul'],
+ ['EG','🇪🇬 মিশর','Africa/Cairo']];
+const countryOf = code => COUNTRIES.find(c => c[0] === code) || COUNTRIES[0];
+const MOODS = [['adda','☕ আড্ডা চাই'],['sad','😔 মন খারাপ, আড্ডা চাই'],['happy','😄 খুব খুশি'],['bored','🥱 বোর লাগছে'],['romantic','💗 Romantic mood'],['study','📚 পড়াশোনা/কাজ']];
+const moodLabel = v => (MOODS.find(m => m[0] === v) || MOODS[0])[1];
+const THEMES = [['romantic','💗 Romantic'],['bd','🇧🇩 সবুজ'],['night','🌙 রাত'],['calm','🌿 শান্ত'],['sunset','🌅 Sunset'],['ocean','🌊 Ocean'],['dreamy','🍇 Dreamy'],['cozy','☕ Cozy']];
+const AVATARS = ['🙂','😎','🥰','🦋','🌙','⭐','🐱','🌹','🔥','🎧','📚','⚽','🎲'];
+const INTERESTS = ['🎵 গান','🎬 সিনেমা','⚽ খেলা','🍔 খাবার','✈️ ভ্রমণ','📚 বই','🎮 গেম','💻 টেক','🌿 প্রকৃতি','😂 মজা'];
+const STICKERS = ['😀','😂','🥰','😍','😎','🥺','😴','🤔','👍','❤️','🔥','🎉','🌹','☕','🐱','🐶','🦋','🌙','⭐','💯'];
+const GIFS = [['wave','👋','হাই!'],['laugh','🤣','হাসি'],['love','😍','ভালোবাসা'],['dance','💃','নাচ'],['wow','😲','ওয়াও'],['cry','😭','কান্না'],['clap','👏','বাহ!'],['sleep','😴','ঘুম']];
+const EMOJIS = ['😀','😂','🥰','😍','😘','😎','🥺','😢','😡','👍','❤️','🔥','🎉','🌹','☕','🙏','😴','🤔','👏','💯'];
+const ICEBREAKERS = ['চা না কফি? ☕','আজকের দিনটা কেমন গেল?','শেষ কোন সিনেমাটা ভালো লেগেছে? 🎬','বৃষ্টি না রোদ—কোনটা পছন্দ? 🌧️','একটা জায়গায় ঘুরতে গেলে কোথায় যাবে? ✈️','তোমার প্রিয় গান কোনটা? 🎵','সকালের মানুষ না রাতের মানুষ? 🌙'];
+const QUICK = ['হাই! 👋','কেমন আছো?','আজ দিনটা কেমন গেল?','চা না কফি? ☕','হাহা 😂','আচ্ছা বলো তো…'];
+// Small built-in Bangla<->English dictionary (MVP translate — common phrases only).
+const DICT = {'হাই':'Hi','হ্যালো':'Hello','কেমন আছো':'How are you','কেমন আছো?':'How are you?','আমি ভালো আছি':'I am fine','ধন্যবাদ':'Thank you','তোমার নাম কী':'What is your name','তুমি কোথায় থাকো':'Where do you live','আমি বাংলাদেশে থাকি':'I live in Bangladesh','চা না কফি':'Tea or coffee','আজ দিনটা কেমন গেল':'How was your day','ভালো':'Good','খারাপ':'Bad','হ্যাঁ':'Yes','না':'No','আচ্ছা':'Okay','বিদায়':'Goodbye','শুভ রাত্রি':'Good night','শুভ সকাল':'Good morning','তুমি কী করো':'What do you do','আমি ছাত্র':'I am a student','আমি চাকরি করি':'I have a job','তোমাকে ভালো লাগল':'I liked talking to you','বন্ধু হবে':'Will you be my friend','ছবি পাঠাতে পারি':'Can I send a photo','voice পাঠাতে পারি':'Can I send a voice message','মন খারাপ':'I feel sad','খুব খুশি':'Very happy','হাহা':'Haha'};
+const DICT_EN = {}; Object.entries(DICT).forEach(([k,v]) => DICT_EN[v.toLowerCase()] = k);
+function translateText(t) {
+  const clean = t.trim().replace(/[।.!]+$/,'');
+  if (DICT[clean]) return DICT[clean];
+  if (DICT_EN[clean.toLowerCase()]) return DICT_EN[clean.toLowerCase()];
+  return null;
+}
+
+const state = {
+  token: localStorage.getItem('tsm_token') || '',
+  profile: JSON.parse(localStorage.getItem('tsm_profile') || '{}'),
+  partner: null, total: 0, friends: false, friendMsgs: 0, level: 1,
+  perm: { photo: false, voice: false }, translate: false, inChat: false,
+  myMsgEls: {}, iceIdx: Math.floor(Math.random() * ICEBREAKERS.length)
+};
+state.profile = Object.assign({ nickname:'', avatar:'🙂', identity:'anonymous', want:'any', mood:'adda', scope:'bd', country:'BD', interests:[] }, state.profile);
+
+let ws = null, wsReady = false, reconnectTimer = null;
+function connect() {
+  const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  ws = new WebSocket(proto + '//' + location.host);
+  ws.onopen = () => { wsReady = true; send({ type:'hello', token: state.token, profile: state.profile }); };
+  ws.onmessage = ev => { try { handle(JSON.parse(ev.data)); } catch(e){} };
+  ws.onclose = () => {
+    wsReady = false;
+    if (state.inChat) { toast('Connection চলে গেছে। আবার connect হচ্ছে…'); }
+    clearTimeout(reconnectTimer); reconnectTimer = setTimeout(connect, 2500);
+  };
+  ws.onerror = () => { try { ws.close(); } catch(e){} };
+}
+function send(obj) { if (wsReady && ws.readyState === 1) ws.send(JSON.stringify(obj)); }
+setInterval(() => send({ type:'ping' }), 25000);
+
+function toast(msg) {
+  $('toastRoot').innerHTML = '<div class="toast"></div>';
+  $('toastRoot').firstChild.textContent = msg;
+  setTimeout(() => { $('toastRoot').innerHTML = ''; }, 3400);
+}
+function modal(html) { $('modalRoot').innerHTML = '<div class="modal"><div class="sheet">' + html + '</div></div>'; }
+function closeModal() { $('modalRoot').innerHTML = ''; }
+$('modalRoot').addEventListener('click', e => { if (e.target.classList.contains('modal')) closeModal(); });
+
+function saveProfile() { localStorage.setItem('tsm_profile', JSON.stringify(state.profile)); }
+function levelBadge(l) { return ['','🌱 নতুন বন্ধু','🌿 ভালো বন্ধু','🌸 কাছের বন্ধু','⭐ সেরা বন্ধু','👑 আত্মার বন্ধু'][l] || '🌱 নতুন বন্ধু'; }
+function timeIn(tz, withSec) {
+  try { return new Intl.DateTimeFormat('bn-BD', { hour:'numeric', minute:'2-digit', ...(withSec?{second:'2-digit'}:{}), timeZone: tz }).format(new Date()); }
+  catch(e){ return ''; }
+}
+function dateIn(tz) {
+  try { return new Intl.DateTimeFormat('bn-BD', { weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone: tz }).format(new Date()); }
+  catch(e){ return ''; }
+}
+
+// ---------- home UI ----------
+function segInit(id, key) {
+  const el = $(id);
+  el.querySelectorAll('.chip').forEach(b => {
+    b.classList.toggle('on', b.dataset.v === state.profile[key]);
+    b.onclick = () => { state.profile[key] = b.dataset.v; saveProfile();
+      el.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); };
+  });
+}
+function chipsInit(id, items, isOn, onTap) {
+  const el = $(id); el.innerHTML = '';
+  items.forEach(([v, label]) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (isOn(v) ? ' on' : ''); b.textContent = label;
+    b.onclick = () => { onTap(v, b); };
+    el.appendChild(b);
+  });
+}
+function initHome() {
+  $('nickname').value = state.profile.nickname || '';
+  $('nickname').oninput = e => { state.profile.nickname = e.target.value; saveProfile(); };
+  const av = $('avatars'); av.innerHTML = '';
+  AVATARS.forEach(a => {
+    const b = document.createElement('button');
+    b.className = 'av' + (state.profile.avatar === a ? ' on' : ''); b.textContent = a;
+    b.onclick = () => { state.profile.avatar = a; saveProfile();
+      av.querySelectorAll('.av').forEach(x => x.classList.toggle('on', x === b)); };
+    av.appendChild(b);
+  });
+  const rnd = document.createElement('button');
+  rnd.className = 'av'; rnd.textContent = '🎲'; rnd.title = 'Random avatar';
+  rnd.onclick = () => { state.profile.avatar = AVATARS[Math.floor(Math.random()*AVATARS.length)]; saveProfile(); initHome(); };
+  av.appendChild(rnd);
+
+  segInit('identitySeg','identity'); segInit('wantSeg','want'); segInit('scopeSeg','scope');
+  chipsInit('moodChips', MOODS, v => state.profile.mood === v, (v) => {
+    state.profile.mood = v; saveProfile(); initHome();
+  });
+  chipsInit('interestChips', INTERESTS.map(x => [x,x]), v => state.profile.interests.includes(v), (v,b) => {
+    const i = state.profile.interests.indexOf(v);
+    if (i >= 0) state.profile.interests.splice(i,1); else if (state.profile.interests.length < 6) state.profile.interests.push(v);
+    saveProfile(); b.classList.toggle('on');
+  });
+  const mc = $('myCountry'); mc.innerHTML = '';
+  COUNTRIES.forEach(([code,label]) => { const o = document.createElement('option'); o.value = code; o.textContent = label; mc.appendChild(o); });
+  mc.value = state.profile.country;
+  mc.onchange = () => { state.profile.country = mc.value; saveProfile(); };
+
+  const cc = $('clockCountry'); cc.innerHTML = '';
+  COUNTRIES.forEach(([code,label]) => { const o = document.createElement('option'); o.value = code; o.textContent = label; cc.appendChild(o); });
+  cc.value = state.profile.country || 'BD';
+  cc.onchange = tickClock;
+
+  const savedTheme = localStorage.getItem('tsm_theme') || 'romantic';
+  applyTheme(savedTheme);
+  chipsInit('themeChips', THEMES, v => (localStorage.getItem('tsm_theme')||'romantic') === v, v => { applyTheme(v); initHome(); });
+  $('themeBtn').onclick = () => $('themePanel').classList.toggle('hidden');
+
+  $('startBtn').onclick = () => {
+    if (!$('age18').checked) { toast('আগে ১৮+ নিশ্চিত করো।'); return; }
+    if (!state.profile.nickname.trim()) state.profile.nickname = 'অচেনা ' + Math.floor(100 + Math.random()*900);
+    saveProfile();
+    if (!wsReady) { toast('Server-এ connect হচ্ছে, একটু অপেক্ষা করো…'); connect(); return; }
+    show('search');
+    send({ type:'find', profile: state.profile });
+  };
+  $('cancelSearch').onclick = () => { send({ type:'cancel_find' }); show('home'); };
+  tickClock(); cycleBubbles();
+}
+function applyTheme(v) {
+  document.documentElement.dataset.theme = v;
+  localStorage.setItem('tsm_theme', v);
+}
+function tickClock() {
+  const c = countryOf($('clockCountry').value || 'BD');
+  $('clockNow').textContent = '🕐 ' + timeIn(c[2], true);
+  $('clockDate').textContent = c[1] + ' · ' + dateIn(c[2]);
+  if (state.partner) updatePartnerSub();
+}
+setInterval(tickClock, 1000);
+const BUBBLES = [['🇧🇩 বাংলাদেশ ↔ 🇬🇧 UK','Hi from London 👋'],['🇧🇩 বাংলাদেশ ↔ 🇺🇸 আমেরিকা','Hi from New York 👋'],['🇧🇩 বাংলাদেশ ↔ 🇦🇪 দুবাই','Hi from Dubai 👋'],['🇧🇩 বাংলাদেশ ↔ 🇲🇾 মালয়েশিয়া','Hi from Kuala Lumpur 👋'],['🇧🇩 বাংলাদেশ ↔ 🇦🇺 অস্ট্রেলিয়া','Hi from Sydney 👋'],['🇧🇩 বাংলাদেশ ↔ 🇨🇦 কানাডা','Hi from Toronto 👋']];
+let bubbleIdx = 0;
+function cycleBubbles() {
+  const [a,b] = BUBBLES[bubbleIdx % BUBBLES.length]; bubbleIdx++;
+  const cb = $('connBubble'), gb = $('greetBubble');
+  if (cb) cb.innerHTML = 'Connected<br><b></b>', cb.querySelector('b').textContent = a;
+  if (gb) gb.textContent = b;
+}
+setInterval(cycleBubbles, 3600);
+
+function show(view) {
+  $('homeView').classList.toggle('hidden', view !== 'home');
+  $('searchView').classList.toggle('hidden', view !== 'search');
+  $('chatView').classList.toggle('hidden', view !== 'chat');
+  state.inChat = view === 'chat';
+  if (view === 'home') send({ type:'friends_refresh' });
+}
+function renderFriends(list) {
+  const el = $('friendList');
+  if (!list || !list.length) {
+    el.innerHTML = '<p class="sub">এখনো কোনো বন্ধু নেই। Chat-এ ১০টা message হলে Friend Request পাঠাতে পারবে।</p>';
+    return;
+  }
+  el.innerHTML = '';
+  list.forEach(f => {
+    const row = document.createElement('div'); row.className = 'friend';
+    row.innerHTML = '<div class="fa"></div><div class="fn"><span></span><small></small></div>';
+    row.querySelector('.fa').textContent = f.avatar || '🙂';
+    row.querySelector('.fn span').textContent = f.nickname;
+    row.querySelector('small').textContent = levelBadge(f.level) + ' · ' + (f.online ? '🟢 online' : '⚪ offline');
+    const b = document.createElement('button');
+    b.className = 'smallbtn'; b.textContent = 'Chat'; b.disabled = !f.online;
+    b.onclick = () => { send({ type:'friend_invite', friendToken: f.token }); toast('বন্ধুকে ডাক পাঠানো হয়েছে…'); };
+    row.appendChild(b); el.appendChild(row);
+  });
+}
+</script>
+<script>
+'use strict';
+// ---------- chat UI ----------
+function sysMsg(text) {
+  const d = document.createElement('div'); d.className = 'sys'; d.textContent = text;
+  $('msgs').appendChild(d); scrollMsgs();
+}
+function scrollMsgs() { const m = $('msgs'); m.scrollTop = m.scrollHeight; }
+function addMsg(m, mine) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + (mine ? 'me' : 'them');
+  d.dataset.msgId = m.msgId || '';
+  if (m.kind === 'text') {
+    const s = document.createElement('span'); s.textContent = m.text; d.appendChild(s);
+    if (state.translate) {
+      const tr = translateText(m.text);
+      if (tr) { const t = document.createElement('span'); t.className = 'tr'; t.textContent = '🌐 ' + tr; d.appendChild(t); }
+    }
+  } else if (m.kind === 'sticker') {
+    const s = document.createElement('span'); s.className = 'sticker'; s.textContent = m.sticker; d.appendChild(s);
+  } else if (m.kind === 'gif') {
+    const g = GIFS.find(x => x[0] === m.gif) || GIFS[0];
+    const s = document.createElement('div'); s.className = 'gifbox'; s.textContent = g[1];
+    const cap = document.createElement('div'); cap.style.textAlign = 'center'; cap.textContent = g[2];
+    d.appendChild(s); d.appendChild(cap);
+  } else if (m.kind === 'photo') {
+    const img = document.createElement('img'); img.src = m.data; img.alt = 'photo';
+    if (!mine) {
+      img.classList.add('blur');
+      const hint = document.createElement('div'); hint.textContent = '🙈 ছবি blur আছে — দেখতে চাপ দাও';
+      hint.style.fontSize = '12.5px';
+      img.onclick = e => { e.stopPropagation(); img.classList.toggle('blur');
+        hint.textContent = img.classList.contains('blur') ? '🙈 ছবি blur আছে — দেখতে চাপ দাও' : 'আবার blur করতে ছবিতে চাপ দাও'; };
+      d.appendChild(img); d.appendChild(hint);
+    } else d.appendChild(img);
+  } else if (m.kind === 'voice') {
+    const a = document.createElement('audio'); a.controls = true; a.src = m.data; a.style.maxWidth = '230px';
+    d.appendChild(a);
+  }
+  if (mine && m.msgId) {
+    const tick = document.createElement('span'); tick.className = 'tick'; tick.textContent = '✓ পাঠানো হয়েছে';
+    d.appendChild(tick); state.myMsgEls[m.msgId] = d;
+  }
+  d.addEventListener('click', e => { if (e.target.tagName !== 'IMG' && e.target.tagName !== 'AUDIO') openReactBar(d); });
+  $('msgs').appendChild(d); scrollMsgs();
+  if (!mine && m.msgId) send({ type:'seen', msgId: m.msgId });
+  return d;
+}
+function openReactBar(el) {
+  closeReactBar();
+  const bar = document.createElement('div'); bar.className = 'reactbar'; bar.id = 'reactBar';
+  ['❤️','😂','😮','😢','😡','👍','🔥','🥰'].forEach(e => {
+    const b = document.createElement('button'); b.textContent = e;
+    b.onclick = () => {
+      setReaction(el, e);
+      if (el.dataset.msgId) send({ type:'reaction', msgId: el.dataset.msgId, emoji: e });
+      closeReactBar();
+    };
+    bar.appendChild(b);
+  });
+  document.body.appendChild(bar);
+  const r = el.getBoundingClientRect();
+  bar.style.left = Math.max(8, Math.min(r.left, innerWidth - bar.offsetWidth - 8)) + 'px';
+  bar.style.top = Math.max(8, r.top - bar.offsetHeight - 8) + 'px';
+  setTimeout(() => document.addEventListener('click', closeReactBar, { once: true }), 50);
+}
+function closeReactBar() { const b = $('reactBar'); if (b) b.remove(); }
+function setReaction(el, emoji) {
+  let badge = el.querySelector('.react');
+  if (badge && badge.textContent === emoji) { badge.remove(); return; }
+  if (!badge) { badge = document.createElement('span'); badge.className = 'react'; el.appendChild(badge); }
+  badge.textContent = emoji;
+}
+function updateProgress() {
+  const bar = $('progBar'), note = $('progNote');
+  if (state.friends) {
+    bar.style.width = '100%';
+    note.textContent = '💞 তোমরা বন্ধু · ' + levelBadge(state.level) + ' (Level ' + state.level + ')';
+  } else {
+    bar.style.width = Math.min(100, state.total * 10) + '%';
+    note.textContent = state.total >= 10
+      ? '🤝 এখন Friend Request পাঠাতে পারো!'
+      : '🤝 Friend Request খুলতে আরও ' + (10 - state.total) + 'টা message (' + state.total + '/১০)';
+  }
+  $('friendBtn').textContent = state.friends ? '💞 বন্ধু' : (state.total >= 10 ? '🤝 Friend Request' : '🔒 Friend ' + state.total + '/১০');
+  $('friendBtn').classList.toggle('ready', !state.friends && state.total >= 10);
+  $('photoBtn').textContent = !state.friends ? '🔒 ছবি · বন্ধু হলে' : (state.perm.photo ? '🖼️ ছবি পাঠাও' : '🙏 ছবির অনুমতি চাও');
+  $('voiceBtn').textContent = !state.friends ? '🔒 Voice · বন্ধু হলে' : (state.perm.voice ? '🎙️ Voice পাঠাও' : '🙏 Voice-এর অনুমতি চাও');
+}
+function updatePartnerSub() {
+  if (!state.partner) return;
+  const c = countryOf(state.partner.country);
+  const idn = state.partner.identity === 'male' ? '♂️ Male' : state.partner.identity === 'female' ? '♀️ Female' : '🎭 Anonymous';
+  $('pSub').textContent = idn + ' · ' + moodLabel(state.partner.mood) + ' · ' + c[1] + ' · ওখানে এখন ' + timeIn(c[2]);
+}
+function startChat(partner, friends, friendMsgs, level) {
+  state.partner = partner; state.total = 0; state.friends = !!friends;
+  state.friendMsgs = friendMsgs || 0; state.level = level || 1;
+  state.perm = { photo: false, voice: false }; state.myMsgEls = {};
+  $('msgs').innerHTML = ''; $('typingNote').textContent = '';
+  $('pAvatar').textContent = partner.avatar || '🙂';
+  $('pName').textContent = partner.nickname;
+  updatePartnerSub(); updateProgress(); show('chat');
+  const c = countryOf(partner.country);
+  sysMsg('🎉 Connected! ' + partner.nickname + ' আছে ' + c[1] + '-এ, ওখানে এখন ' + timeIn(c[2]) + '।');
+  if (partner.interests && partner.interests.length) sysMsg('আগ্রহ: ' + partner.interests.join(' '));
+  if (state.friends) sysMsg('💞 তোমরা বন্ধু। ছবি/voice পাঠাতে প্রথমবার অনুমতি নিতে হবে।');
+  showIcebreaker();
+  $('msgInput').focus();
+}
+function showIcebreaker() {
+  const q = ICEBREAKERS[state.iceIdx % ICEBREAKERS.length];
+  const d = document.createElement('div'); d.className = 'ice';
+  d.innerHTML = '<b>🧊 Icebreaker:</b> <span></span> <button class="smallbtn ghost" style="padding:4px 10px;font-size:12.5px">নতুন প্রশ্ন</button>';
+  d.querySelector('span').textContent = q;
+  d.querySelector('button').onclick = () => { state.iceIdx++; d.remove(); showIcebreaker();
+    send({ type:'game', game:'wyr', action:'start', question:'🧊 ' + ICEBREAKERS[state.iceIdx % ICEBREAKERS.length] }); };
+  $('msgs').appendChild(d); scrollMsgs();
+}
+function endChatUI(note) {
+  state.partner = null; state.friends = false; state.total = 0;
+  closeModal(); $('panel').classList.add('hidden');
+  show('home');
+  if (note) toast(note);
+}
+
+// composer
+let typingTimer = null;
+$('msgInput').addEventListener('input', () => {
+  send({ type:'typing', isTyping: true });
+  clearTimeout(typingTimer);
+  typingTimer = setTimeout(() => send({ type:'typing', isTyping: false }), 1600);
+});
+$('msgInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSend(); });
+$('sendBtn').onclick = doSend;
+function doSend() {
+  const input = $('msgInput'); const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  send({ type:'typing', isTyping: false });
+  pendingMine.push({ kind:'text', text });
+  send({ type:'chat', text });
+}
+const pendingMine = [];
+QUICK.forEach(q => {
+  const b = document.createElement('button'); b.textContent = q;
+  b.onclick = () => { pendingMine.push({ kind:'text', text: q }); send({ type:'chat', text: q }); };
+  $('quickRow').appendChild(b);
+});
+
+// panels: sticker/gif, emoji, games
+function togglePanel(html) {
+  const p = $('panel');
+  if (!p.classList.contains('hidden') && p.dataset.kind === html.kind) { p.classList.add('hidden'); return; }
+  p.dataset.kind = html.kind; p.innerHTML = html.body; p.classList.remove('hidden');
+  if (html.init) html.init(p);
+}
+$('stickerBtn').onclick = () => togglePanel({ kind:'sticker',
+  body:'<div style="font-weight:800;margin-bottom:8px">🧸 Sticker</div><div class="grid" id="stGrid"></div><div style="font-weight:800;margin:12px 0 8px">🎞️ GIF</div><div class="grid" id="gifGrid"></div>',
+  init(p) {
+    STICKERS.forEach(s => { const b = document.createElement('button'); b.textContent = s;
+      b.onclick = () => { pendingMine.push({ kind:'sticker', sticker:s }); send({ type:'sticker', sticker:s }); p.classList.add('hidden'); };
+      p.querySelector('#stGrid').appendChild(b); });
+    GIFS.forEach(([id, icon]) => { const b = document.createElement('button'); b.textContent = icon;
+      b.onclick = () => { pendingMine.push({ kind:'gif', gif:id }); send({ type:'gif', gif:id }); p.classList.add('hidden'); };
+      p.querySelector('#gifGrid').appendChild(b); });
+  }});
+$('emojiBtn').onclick = () => togglePanel({ kind:'emoji',
+  body:'<div class="grid" id="emGrid"></div>',
+  init(p) { EMOJIS.forEach(e => { const b = document.createElement('button'); b.textContent = e;
+    b.onclick = () => { $('msgInput').value += e; $('msgInput').focus(); };
+    p.querySelector('#emGrid').appendChild(b); }); }});
+const WYR = [['চা ☕','কফি 🧋'],['বৃষ্টি 🌧️','রোদ ☀️'],['সমুদ্র 🌊','পাহাড় ⛰️'],['সিনেমা 🎬','বই 📚'],['শহর 🏙️','গ্রাম 🌾']];
+const TOD = ['Truth: তোমার সবচেয়ে মজার স্মৃতি কী?','Dare: নিজের প্রিয় গানের এক লাইন লিখে পাঠাও 🎵','Truth: শেষ কবে খুব হেসেছিলে?','Dare: ৩টা emoji দিয়ে আজকের দিনটা বোঝাও','Truth: একটা স্বপ্ন বলো ✨'];
+$('gameBtn').onclick = () => togglePanel({ kind:'game',
+  body:`<div style="font-weight:800;margin-bottom:10px">🎮 Mini game বেছে নাও</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="smallbtn" id="gWyr">🤔 Would You Rather</button>
+      <button class="smallbtn" id="gTod">🎲 Truth or Dare</button>
+      <button class="smallbtn" id="gRps">✊ Rock Paper Scissors</button>
+    </div><div id="gameArea" style="margin-top:12px"></div>`,
+  init(p) {
+    p.querySelector('#gWyr').onclick = () => {
+      const q = WYR[Math.floor(Math.random()*WYR.length)];
+      gameQuestion('wyr', q[0] + ' নাকি ' + q[1] + '?', q);
+      send({ type:'game', game:'wyr', action:'start', question: q[0] + ' নাকি ' + q[1] + '?' });
+    };
+    p.querySelector('#gTod').onclick = () => {
+      const q = TOD[Math.floor(Math.random()*TOD.length)];
+      sysMsg('🎲 ' + q);
+      send({ type:'game', game:'tod', action:'start', question: q });
+      p.classList.add('hidden');
+    };
+    p.querySelector('#gRps').onclick = () => {
+      const area = p.querySelector('#gameArea');
+      area.innerHTML = '<div style="margin-bottom:8px">তোমারটা বেছে নাও:</div>';
+      [['rock','✊ Rock'],['paper','✋ Paper'],['scissors','✌️ Scissors']].forEach(([v,label]) => {
+        const b = document.createElement('button'); b.className = 'smallbtn ghost'; b.textContent = label; b.style.marginRight = '7px';
+        b.onclick = () => { send({ type:'game', game:'rps', action:'choice', choice: v });
+          area.innerHTML = 'তুমি বেছেছ ' + label + ' — অপর পাশের অপেক্ষা…'; };
+        area.appendChild(b);
+      });
+    };
+  }});
+function gameQuestion(game, question, options) {
+  const d = document.createElement('div'); d.className = 'ice';
+  d.innerHTML = '<b>🎮</b> <span></span><div style="margin-top:9px;display:flex;gap:8px"></div>';
+  d.querySelector('span').textContent = question;
+  const row = d.querySelector('div');
+  (options || []).forEach(o => {
+    const b = document.createElement('button'); b.className = 'smallbtn'; b.textContent = o;
+    b.onclick = () => { sysMsg('তুমি বেছেছ: ' + o); send({ type:'game', game, action:'vote', choice: o }); row.remove(); };
+    row.appendChild(b);
+  });
+  $('msgs').appendChild(d); scrollMsgs();
+}
+</script>
+<script>
+'use strict';
+// ---------- dock actions ----------
+$('nextBtn').onclick = () => {
+  modal(`<h3>Sure? Next-এ যাবে? 🤔</h3>
+    <p>এই আড্ডা শেষ হয়ে নতুন একজন আসবে।${state.friends ? ' বন্ধু list-এ থেকে যাবে, পরে আবার chat করা যাবে।' : (state.total > 0 ? ' Friend Request-এর progress (' + state.total + '/১০) হারিয়ে যাবে।' : '')}</p>
+    <div class="row">
+      <button class="smallbtn ghost" id="mStay">না, আড্ডা চলুক</button>
+      <button class="smallbtn danger" id="mNext">হ্যাঁ, Sure — Next যাও</button>
+    </div>`);
+  $('mStay').onclick = closeModal;
+  $('mNext').onclick = () => { closeModal(); send({ type:'next' }); show('search'); send({ type:'find', profile: state.profile }); };
+};
+$('endBtn').onclick = () => { send({ type:'leave' }); endChatUI('Chat শেষ।'); };
+$('blockBtn').onclick = () => {
+  modal(`<h3>⛔ Block করবে?</h3><p>এই মানুষটার সঙ্গে আর কখনো match হবে না, chat-ও শেষ হয়ে যাবে।</p>
+    <div class="row"><button class="smallbtn ghost" id="mNo">না</button>
+    <button class="smallbtn danger" id="mYes">হ্যাঁ, Block করো</button></div>`);
+  $('mNo').onclick = closeModal;
+  $('mYes').onclick = () => { closeModal(); send({ type:'block' }); endChatUI('Block করা হয়েছে।'); };
+};
+$('reportBtn').onclick = () => {
+  modal(`<h3>🚩 Report করো</h3><p>কেন report করছ? শেষ messageগুলো safety review-র জন্য রাখা হবে।</p>
+    <div class="chips" id="repChips" style="margin-top:10px"></div>
+    <div class="row"><button class="smallbtn ghost" id="mNo">বাতিল</button></div>`);
+  $('mNo').onclick = closeModal;
+  [['harassment','😡 খারাপ আচরণ'],['sexual','🔞 অশ্লীল'],['spam','📢 Spam/বিজ্ঞাপন'],['scam','💸 প্রতারণা'],['underage','🧒 ১৮-এর নিচে মনে হয়'],['other','অন্য কারণ']].forEach(([v,label]) => {
+    const b = document.createElement('button'); b.className = 'chip'; b.textContent = label;
+    b.onclick = () => { closeModal(); send({ type:'report', reason: v }); endChatUI('Report পাঠানো হয়েছে। ধন্যবাদ 🙏'); };
+    $('repChips').appendChild(b);
+  });
+};
+$('friendBtn').onclick = () => {
+  if (state.friends) { toast('তোমরা ইতিমধ্যে বন্ধু 💞 ' + levelBadge(state.level)); return; }
+  if (state.total < 10) { toast('আরও ' + (10 - state.total) + 'টা message হলে Friend Request পাঠানো যাবে।'); return; }
+  send({ type:'friend_request' });
+};
+$('translateBtn').onclick = () => {
+  state.translate = !state.translate;
+  toast(state.translate ? '🌐 Translate চালু — চেনা Bangla/English বাক্যের অনুবাদ নিচে দেখাবে।' : '🌐 Translate বন্ধ।');
+};
+
+// photo / voice with friendship + permission gate
+$('photoBtn').onclick = () => {
+  if (!state.friends) { toast('🔒 বন্ধু হলেই ছবি পাঠানো যাবে।'); return; }
+  if (!state.perm.photo) { send({ type:'permission_request', kind:'photo' }); toast('🙏 অনুমতি চাওয়া হয়েছে…'); return; }
+  $('photoInput').click();
+};
+$('photoInput').addEventListener('change', async e => {
+  const file = e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  try {
+    const dataUrl = await resizePhoto(file);
+    pendingMine.push({ kind:'photo', data: dataUrl });
+    send({ type:'media', kind:'photo', data: dataUrl });
+  } catch(err) { toast('ছবিটা পড়া গেল না, আরেকটা try করো।'); }
+});
+function resizePhoto(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 1024, scale = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      resolve(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
+}
+let recorder = null, recChunks = [], recTimer = null;
+$('voiceBtn').onclick = async () => {
+  if (!state.friends) { toast('🔒 বন্ধু হলেই voice পাঠানো যাবে।'); return; }
+  if (!state.perm.voice) { send({ type:'permission_request', kind:'voice' }); toast('🙏 অনুমতি চাওয়া হয়েছে…'); return; }
+  if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) { toast('এই browser-এ voice record করা যাচ্ছে না।'); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recorder = new MediaRecorder(stream); recChunks = [];
+    recorder.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
+    recorder.onstop = () => {
+      clearTimeout(recTimer);
+      stream.getTracks().forEach(t => t.stop());
+      $('voiceBtn').textContent = '🎙️ Voice পাঠাও';
+      const blob = new Blob(recChunks, { type: recorder.mimeType || 'audio/webm' });
+      if (blob.size > 1024 * 1024) { toast('Voice-টা বেশি বড়, ছোট করে record করো।'); return; }
+      const reader = new FileReader();
+      reader.onload = () => { pendingMine.push({ kind:'voice', data: reader.result });
+        send({ type:'media', kind:'voice', data: reader.result }); };
+      reader.readAsDataURL(blob);
+    };
+    recorder.start();
+    $('voiceBtn').textContent = '⏹️ থামাও ও পাঠাও';
+    toast('🎙️ Record হচ্ছে… শেষ হলে আবার Voice button চাপো (সর্বোচ্চ ৬০ সেকেন্ড)।');
+    recTimer = setTimeout(() => { if (recorder && recorder.state === 'recording') recorder.stop(); }, 60000);
+  } catch(err) { toast('Microphone-এর অনুমতি লাগবে voice পাঠাতে।'); }
+};
+
+// ---------- server messages ----------
+function handle(m) {
+  switch (m.type) {
+    case 'welcome':
+      state.token = m.token; localStorage.setItem('tsm_token', m.token);
+      $('onlineCount').textContent = m.online;
+      renderFriends(m.friends);
+      break;
+    case 'online': $('onlineCount').textContent = m.count; break;
+    case 'friends': renderFriends(m.friends); break;
+    case 'searching': $('searchNote').textContent = 'একই mood-এর মানুষ আগে খুঁজছি। Online: ' + m.online + ' জন।'; break;
+    case 'matched': startChat(m.partner, m.friends, m.friendMsgs, m.level); break;
+    case 'msg': {
+      state.total = m.total != null ? m.total : state.total + 1;
+      if (m.friendMsgs != null) { state.friendMsgs = m.friendMsgs; state.level = m.level; }
+      addMsg(m, false); updateProgress();
+      $('typingNote').textContent = '';
+      break;
+    }
+    case 'msg_ack': {
+      state.total = m.total != null ? m.total : state.total;
+      if (m.friendMsgs != null) { state.friendMsgs = m.friendMsgs; state.level = m.level; }
+      const mine = pendingMine.shift();
+      if (mine) addMsg({ ...mine, msgId: m.msgId }, true);
+      updateProgress();
+      break;
+    }
+    case 'blocked_text':
+      pendingMine.shift();
+      toast(m.reason === 'phone' ? '📵 Phone number পাঠানো যাবে না।'
+        : m.reason === 'link' ? '🔗 Link পাঠানো যাবে না।'
+        : m.reason === 'email' ? '📧 Email পাঠানো যাবে না।'
+        : m.reason === 'handle' ? '🚫 Social media ID পাঠানো যাবে না।'
+        : '🚫 এই ভাষা ব্যবহার করা যাবে না।');
+      break;
+    case 'typing':
+      $('typingNote').textContent = m.isTyping && state.partner ? state.partner.nickname + ' লিখছে…' : '';
+      break;
+    case 'seen': {
+      const el = state.myMsgEls[m.msgId];
+      if (el) { const t = el.querySelector('.tick'); if (t) t.textContent = '✓✓ Seen'; }
+      break;
+    }
+    case 'reaction': {
+      const el = document.querySelector('.msg[data-msg-id="' + m.msgId + '"]');
+      if (el) setReaction(el, m.emoji);
+      break;
+    }
+    case 'game': {
+      if (m.action === 'start' && m.game === 'wyr') {
+        const opts = m.question.split(' নাকি ');
+        gameQuestion('wyr', m.question, opts.length === 2 ? [opts[0], opts[1].replace('?','')] : []);
+      } else if (m.action === 'start') sysMsg('🎮 ' + m.question);
+      else if (m.action === 'vote') sysMsg('অপর পাশ বেছেছে: ' + m.choice);
+      else if (m.action === 'opponent_chose') sysMsg('✊ অপর পাশ বেছে নিয়েছে…');
+      else if (m.action === 'result') {
+        const icon = { rock:'✊', paper:'✋', scissors:'✌️' };
+        sysMsg('✊ তুমি ' + icon[m.you] + ' · অপর পাশ ' + icon[m.them] + ' — ' +
+          (m.result === 'win' ? '🎉 তুমি জিতলে!' : m.result === 'lose' ? '😅 অপর পাশ জিতল!' : '🤝 ড্র!'));
+        $('panel').classList.add('hidden');
+      }
+      break;
+    }
+    case 'friend_request':
+      modal(`<h3>🤝 Friend Request!</h3>
+        <p>${m.from.avatar || '🙂'} <b></b> তোমার বন্ধু হতে চায়। বন্ধু হলে ছবি/voice পাঠানো যাবে (অনুমতি নিয়ে), আর পরে আবার chat-ও করা যাবে।</p>
+        <div class="row"><button class="smallbtn ghost" id="mNo">এখন না</button>
+        <button class="smallbtn" id="mYes">💞 বন্ধু হও</button></div>`);
+      document.querySelector('.sheet b').textContent = m.from.nickname;
+      $('mNo').onclick = () => { closeModal(); send({ type:'friend_response', accept:false }); };
+      $('mYes').onclick = () => { closeModal(); send({ type:'friend_response', accept:true }); };
+      break;
+    case 'friend_request_sent': toast('🤝 Friend Request পাঠানো হয়েছে…'); break;
+    case 'friend_declined': toast('অপর পাশ এখন বন্ধু হতে চায় না। আড্ডা চলুক!'); break;
+    case 'friends_now':
+      state.friends = true; state.friendMsgs = m.friendMsgs; state.level = m.level;
+      renderFriends(m.friends); updateProgress();
+      sysMsg('💞 তোমরা এখন বন্ধু! ' + levelBadge(state.level) + ' · ছবি/voice পাঠাতে প্রথমবার অনুমতি নিতে হবে।');
+      break;
+    case 'permission_request': {
+      const what = m.kind === 'photo' ? '🖼️ একটা ছবি' : '🎙️ একটা voice message';
+      modal(`<h3>🙏 অনুমতি চাইছে</h3>
+        <p><b></b> তোমাকে ${what} পাঠাতে চায়। অনুমতি দেবে?</p>
+        <div class="row"><button class="smallbtn ghost" id="mNo">✕ এখন না</button>
+        <button class="smallbtn" id="mYes">✅ অনুমতি দাও</button></div>`);
+      document.querySelector('.sheet b').textContent = m.from.nickname;
+      $('mNo').onclick = () => { closeModal(); send({ type:'permission_response', kind:m.kind, accept:false }); };
+      $('mYes').onclick = () => { closeModal(); send({ type:'permission_response', kind:m.kind, accept:true }); };
+      break;
+    }
+    case 'permission_waiting': toast('🙏 অনুমতির অপেক্ষায়…'); break;
+    case 'permission_granted':
+      state.perm[m.kind] = true; updateProgress();
+      toast(m.kind === 'photo' ? '✅ অনুমতি পেয়েছ! এখন ছবি পাঠাও।' : '✅ অনুমতি পেয়েছ! এখন voice পাঠাও।');
+      if (m.kind === 'photo') $('photoInput').click();
+      break;
+    case 'permission_given': sysMsg('✅ তুমি অনুমতি দিয়েছ।'); break;
+    case 'permission_declined': toast('অপর পাশ এখন অনুমতি দেয়নি। পরে আবার চাইতে পারো।'); break;
+    case 'friend_invite':
+      modal(`<h3>💬 বন্ধু ডাকছে!</h3>
+        <p>${m.from.avatar || '🙂'} <b></b> তোমার সঙ্গে আবার chat করতে চায়।</p>
+        <div class="row"><button class="smallbtn ghost" id="mNo">এখন না</button>
+        <button class="smallbtn" id="mYes">Chat শুরু করো</button></div>`);
+      document.querySelector('.sheet b').textContent = m.from.nickname;
+      $('mNo').onclick = () => { closeModal(); send({ type:'friend_invite_response', fromToken:m.fromToken, accept:false }); };
+      $('mYes').onclick = () => { closeModal(); send({ type:'friend_invite_response', fromToken:m.fromToken, accept:true }); };
+      break;
+    case 'friend_invite_sent': toast('বন্ধুকে ডাক পাঠানো হয়েছে…'); break;
+    case 'friend_invite_declined': toast('বন্ধু এখন chat করতে পারছে না।'); break;
+    case 'partner_left':
+      endChatUI(m.reason === 'next' ? 'অপর পাশ Next-এ চলে গেছে।' : 'অপর পাশ chat ছেড়ে গেছে।');
+      break;
+    case 'reported': case 'blocked': case 'left': break;
+    case 'error': toast(m.message || 'কিছু একটা সমস্যা হলো।'); break;
+    case 'kicked':
+      modal('<h3>⛔ প্রবেশ বন্ধ</h3><p>নিয়ম ভাঙার কারণে এই device থেকে site ব্যবহার বন্ধ করা হয়েছে।</p>');
+      break;
+  }
+}
+
+initHome();
+connect();
+</script>
+</body>
+</html>

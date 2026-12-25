@@ -1,0 +1,1 @@
+{"dependencies":{"ws":"^8.18.0"},"description":"Two Strangers Match — anonymous random chat (MVP). One Node.js service hosts the website and the realtime chat server.","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"two-strangers-match","scripts":{"start":"node server.js"},"version":"1.0.0"}
